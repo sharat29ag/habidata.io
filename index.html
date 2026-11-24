@@ -106,6 +106,9 @@ section.block { padding:110px 0 0; }
 .dl-row { display:flex; gap:10px; }
 .dl-row input, .dl-row select { flex:1; min-width:0; padding:12px 15px; background:rgba(10,13,10,0.7); border:1px solid #222e22; border-radius:9px; color:#e8f2e8; font-size:14px; outline:none; }
 .dl-row input:focus, .dl-row select:focus { border-color:#5ec27a; }
+.dl-field { flex:1; min-width:0; position:relative; display:flex; }
+.dl-field input { padding-right:28px; }
+.dl-req { position:absolute; top:50%; right:12px; transform:translateY(-50%); color:#e5484d; font-size:16px; font-weight:800; pointer-events:none; }
 .dl-form button { margin-top:6px; padding:14px 24px; background:#5ec27a; color:#0a0d0a; border:none; border-radius:9px; font-size:14.5px; font-weight:800; cursor:pointer; }
 .dl-form button:hover { background:#8ae8a4; }
 .dl-note { font-size:12px; color:#6d826d; margin-top:14px; max-width:440px; line-height:1.6; }
@@ -400,11 +403,11 @@ footer { margin-top:110px; padding:32px 0 48px; border-top:1px solid #222e22; di
       <p>We are hand-sending builds during the soft launch, so we can help you set up and hear what breaks. Join the waiting list, we start shipping from September 14th.</p>
       <form class="dl-form" id="dl-form">
         <div class="dl-row">
-          <input type="text" name="name" placeholder="Your name" required>
-          <input type="email" name="email" placeholder="Email address" required>
+          <span class="dl-field"><input type="text" name="name" placeholder="Your name" required aria-required="true" pattern=".*\S.*" title="This field cannot be left empty"><span class="dl-req" aria-hidden="true">*</span></span>
+          <span class="dl-field"><input type="email" name="email" placeholder="Email address" required aria-required="true"><span class="dl-req" aria-hidden="true">*</span></span>
         </div>
         <div class="dl-row">
-          <input type="text" name="institution" placeholder="Institution / organisation">
+          <span class="dl-field"><input type="text" name="institution" placeholder="Institution / organisation" required aria-required="true" pattern=".*\S.*" title="This field cannot be left empty"><span class="dl-req" aria-hidden="true">*</span></span>
           <select name="os"><option value="Windows">Windows</option><option value="macOS Intel">macOS (Intel)</option><option value="macOS Apple Silicon">macOS (M chip)</option></select>
         </div>
         <button type="submit" id="dl-submit">Request the download link</button>
