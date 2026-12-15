@@ -839,7 +839,8 @@ footer { margin-top:110px; padding:32px 0 48px; border-top:1px solid #222e22; di
     var maxDist = 0;
     tiles.forEach(function(t) { if (t._dist > maxDist) maxDist = t._dist; });
 
-    var processed = 0;
+    var TARGET_COUNT = 6000000;
+    var SPECIES_COUNT = 42;
     numEl.textContent = '0';
     stateEl.textContent = 'processing...';
 
@@ -854,12 +855,28 @@ footer { margin-top:110px; padding:32px 0 48px; border-top:1px solid #222e22; di
       return a._idx - b._idx + (Math.random() - 0.5) * 10;
     });
 
+    var countStart = 1500;
+    var countEnd = 5500;
+    var countSteps = 40;
+    for (var ci = 0; ci <= countSteps; ci++) {
+      (function(step) {
+        var delay = countStart + (step / countSteps) * (countEnd - countStart);
+        var ease = step / countSteps;
+        ease = ease < 0.5 ? 2 * ease * ease : 1 - Math.pow(-2 * ease + 2, 2) / 2;
+        var val = Math.round(ease * TARGET_COUNT);
+        allTimers.push(setTimeout(function() {
+          if (val >= TARGET_COUNT) { numEl.textContent = '6 Million'; }
+          else if (val >= 1000000) { numEl.textContent = (val / 1000000).toFixed(1) + 'M'; }
+          else if (val >= 1000) { numEl.textContent = Math.round(val / 1000) + 'K'; }
+          else { numEl.textContent = val.toLocaleString(); }
+        }, delay));
+      })(ci);
+    }
+
     sorted.forEach(function(tile, i) {
       var detectDelay = 1500 + (i / total) * 4000 + Math.random() * 200;
       allTimers.push(setTimeout(function() {
         tile.classList.add('flash');
-        processed++;
-        numEl.textContent = processed.toLocaleString();
       }, detectDelay));
       allTimers.push(setTimeout(function() {
         tile.classList.remove('flash');
@@ -870,13 +887,10 @@ footer { margin-top:110px; padding:32px 0 48px; border-top:1px solid #222e22; di
       }, detectDelay + 250));
     });
 
-    var uniqueSpecies = {};
-    tiles.forEach(function(t) { if (t._species) uniqueSpecies[t._species] = true; });
-    var speciesCount = Object.keys(uniqueSpecies).length;
-
     var holdStart = 6000;
     allTimers.push(setTimeout(function() {
-      stateEl.textContent = speciesCount + ' species detected';
+      numEl.textContent = '6 Million';
+      stateEl.textContent = SPECIES_COUNT + ' species detected';
     }, holdStart));
 
     var fadeOut = 11000;
